@@ -1,0 +1,18 @@
+edr --endpoint detection and  response
+
+it is capable with muliple methods
+
+    1.signature based  detection
+    2.behaviour based detection
+    3.machine learning
+    4.anomaly based detection
+    5.fileless malware detection
+
+
+Agents-helps intergrate multiple endpoints with our edr and manage them thru a centralised console
+edr is the brain  that connects he dots to form a detetcion 
+
+Telemetry is the different colleced data from endpoints and pushed to the edr console
+
+
+ioc matching-- is the feature that helps to identify threat based on known malicious behaviours

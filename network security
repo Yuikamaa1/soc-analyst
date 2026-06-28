@@ -1,0 +1,49 @@
+cia triad  confidentiality, integrity, availability
+
+in a network we can have pc, mobile devices(byod), servers, switches, routers
+
+data has 2 states
+         1.in-transit  moving along pipeline
+        2. at-rest  stored data and protected mainly by encryption
+
+how network secirity protects data
+
+    1.hardware method -firewalls, ids, ips
+    2.software mehod/components - firewall, antivirus, 
+
+ TYPES OF FIREWALL
+    stateless -cannot  inspect data only sees data 
+    stateful- inspects application data
+    next generation firewall-
+
+ methodology
+-------------
+
+apply security measures
+lockheed martin -cyber kill chain ..o filtrate the network
+
+    1.reconnsainsse -ip, domain, email, technology, open ports, sub-domain
+      recon-ng, the harvester, mmap ---are tools
+
+    2.weaponization- create payloads 
+       eg of payloads-- reverse-shell, c2, backdoors
+    3.delivery --chooses the method to deliver the payloads
+       e.g phishing emails, Instant messaging, usb drop attack
+    4.Exploitation- target has fallen for the trap
+    5.Installation-
+    6. command and control
+    7. Action and objectives  -data exfiltration, persistence
+
+
+
+    PREVENTION OF ABOVE STEPS
+
+    1.disabling or blocking nmap
+    2.reduce information in websites
+    3.awareness of staffs on phishing concepts
+    4.report malicious links
+    5.block usb port with password
+    6.installation can be prevented using avs and ips
+
+
+sero day attack- is where protection systems cannot detect it

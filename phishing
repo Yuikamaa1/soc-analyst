@@ -1,0 +1,37 @@
+is a form of social engineering
+
+rely on human weakness
+ 
+mass phishing -target alot of targets
+spear phishing -individual target to attack
+
+ components of phishing email
+ ---------------------------
+
+ 1.sender address -from sender
+ 2.email subject --use psychological techniques
+ 3.content -might include a link /attachment according to attackers goal
+
+
+ compomemts of phishing infrastructure
+.......................................
+
+ 1.domain name -buy one to look legitimate on target
+ 2.ssl certificate
+ 3.email hosting
+ 4.web server/hosting -o create landing page
+ 5.analyics platform -to know email use...
+
+ phishing assessment 
+ .....................
+
+
+ -done by pentest/red teamer
+
+ tool used set (social engineering toolkit), Gophish
+
+
+ security
+ .......
+
+ 1.awareness

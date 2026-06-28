@@ -1,0 +1,89 @@
+correlisation = process of linking data from multiple sources to identify relationships between individual events
+
+centralization = the process of collecting and storing log data from mutliple systems and source into a single unified location for easier analysis
+
+types of logs
+..............
+
+1. host-based log sources = come from individual devices within the organization e.g workstations, servers
+2. network-based logs = sources  collext data from network devices e.g firewalls, swithces, routers, ids, ips and other systems
+
+3. web-based logs = comes from web application
+
+in splunk we normalize using UTC  as standard time for log reporting
+
+
+1. what is the process of converting logs from differen formats into a single forma for easier analysis in a SIEM
+	normalization
+
+2.which log sources type can be used to detect the execution of a malicious script
+
+	host-based
+
+
+windows logs
+...............
+
+1.what ip address was the connection established with
+	10.10.114.80
+	
+	== index=task4 ComputerName="WIN-105" (DestinationPort=5678 OR SourcePort=5678)
+2.which process initiated this suspicious connection
+	sharepoint.exe
+	
+3. what is the md5 hash of the malicious process from the previous question
+	770D14FFA142F09730B415506249E7D1
+       === index=task4 ComputerName="WIN-105" Image="*\\sharepoint.exe"  | table _time Image CommandLine MD5
+   
+  
+4. what was the name of the scheduled  task created by the system
+	office365 install
+	
+	
+linux  install
+..................
+
+1. What was the timestamp of the remote-ssh account creation?
+	2025-08-12 09:52:57
+	index=task5 source="auth.log" *su* |  sort _time
+	
+2.Which user successfully escalated their privileges to root prior to the action from the first question?
+
+	jack-brown
+3.From which IP address did the user from the previous question successfully log in to the system?
+	10.14.94.82
+	index=task5 process=sshd
+4. How many failed login attempts occurred prior to this successful login?
+ 	4
+ 	index=task5 process=sshd | search "Accepted password" OR "Failed password"
+  they are associated to same account
+  
+5. Which port is the persistence mechanism configured to connect to?
+	
+	7654
+	index=task5 sourcetype=syslog process=CRON
+	
+web application logs
+......................
+
+
+1. Which URI path had the highest number of requests?
+	/wp-login.php 
+	== check inn the uri field the top pick
+2. Which IP address was the source of the activity?
+	10.10.243.134
+	== check the client ip field
+
+3.How can this activity be classified?
+	brute force 
+	many login attempts --around 600
+4. Which tool did the threat actor use?
+	WPScan
+
+
+
+
+
+
+
+

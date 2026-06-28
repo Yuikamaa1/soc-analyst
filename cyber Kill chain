@@ -1,0 +1,43 @@
+processes followed
+
+1.reconsence -gather information using osint
+            you can use public sources like search engines
+        
+2.weaponization 
+            there are several like c2, revers shell, payloads , malware
+
+            definations
+
+            malware- malicious code used to perform a given task in the system
+
+            Exploit- is the vulnerability in the system
+
+            payload- code that carries the malware
+            macros -runs the payload in the system
+
+3. delivery 
+            they include phisihing emails
+
+            watering hole attack -if an attacker controls x.com he will exploit y.com and redirect the users to his/her own domain
+            usb drop attack
+4.Exploitation- 
+        they are mainly two
+         1.prior gaining access
+         2.post-exploitation
+5.Persistence- maintaining access
+6.Installation 
+        if the payload is removed, patched or system restsrted you will loose access
+
+
+        ways to maintain access
+        1.create a web shell - on web server
+        2.Backdoor - exe, scripts, office, c2
+7.command and control
+8.Actions on objectives- executes strategic plan of their attack
+
+        attacks to do
+        1.dump credentials
+        2.priviledge escalation
+        3.Data exfiltration
+        4.Damage data
+        5.Encryp data using ransomeware

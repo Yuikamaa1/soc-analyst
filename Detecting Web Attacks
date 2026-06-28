@@ -1,0 +1,63 @@
+common client side attacks
+...........................
+
+1. xss - malicious scripts are run in a trusted website and executed in the user's browser
+2. csrf - the browser is tricked into sending unauthorized request on befalf of the trusted user
+3. clickjacking - attackers overlay invisible element on top of a legitimate , making users believe they are interacting with something safe
+
+
+
+	QUIZS
+	.......
+	
+1. What class of attacks relies on exploiting the user's behavior or device?
+	client-side
+
+
+2. What is the most common client-side attack?
+	XSS
+	
+common server-side attack
+..........................
+
+1. brute-force attack
+2. sql injection
+3. command injection
+
+
+	QUIZS
+	.....
+	
+3. What class of attacks relies on exploiting vulnerabilities within web servers?
+	SERVER-SIDE
+
+4. Which server-side attack lets attackers abuse forms to dump database contents?
+	SQLi
+
+5. What is the attacker's User-Agent while performing the directory fuzz?
+	FFUF v2.1.0
+	
+6. What is the name of the page on which the attacker performs a brute-force attack?
+	/login.php
+
+7. What is the complete, decoded (opens in new tab) SQLi payload the attacker uses on the /changeusername.php form?
+	%' OR '1'='1
+
+8. What password does the attacker successfully identify in the brute-force attack?
+	astrongpassword123
+	== filtered by http.responnse.code == 302 
+	== followed hhtp stream
+9. What is the flag the attacker found in the database using SQLi?
+
+	THM{dumped_the_db}
+	== CHECKED  access.log line containing sqli command
+	== used wireshard traffic.pcap file and aligned their timestamp
+10. What do WAFs inspect and filter?
+
+	Web Requests
+11. Create a custom firewall rule to block any User-Agent that matches "BotTHM".
+
+	if user-agent contains botTHM then block
+
+
+

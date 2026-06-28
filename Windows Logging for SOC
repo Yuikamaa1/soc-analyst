@@ -1,0 +1,132 @@
+connected the machine using rdp
+		 xfreerdp /u:Administrator /p:Secure! /v:10.114.137.196 /cert:ignore /sec:nla
+		 
+logs are stored as logs in C:\Windows\System32\winevt\Logs
+
+importance of logs
+...................
+1. incidence reponse
+2. Threat hunting
+3. Alerting and triage
+
+
+quiz
+....
+1. Looking at the last screenshot, which event ID describes a successful login?
+     Security / 4624
+   
+2. Open the "Practice-Security.evtx" file on the VM's Desktop.
+Which IP performed a brute force of the THM-PC?
+
+	10.10.53.248
+	== filtered using 4625
+3. Which user has been breached as a result of the attack?
+
+	Administrator
+4. What was the Logon ID of the malicious RDP login?
+Note: The login you are looking for has a Logon Type 10.
+	0x183C36D
+
+
+user management
+..................
+4720 - a user account was created
+4722 - q user account was enabled 
+4738 - a user account was changed
+4723 - a user changed their password
+4724 - a user's password was reset
+4725 - a user was disabled
+4726 - a user was deleted
+4732 - a user was added to security group
+4733 - a user was removed from a security group
+
+5. Continue with the "Practice-Security.evtx" file on the VM's Desktop.
+Which user was created by the attacker soon after the RDP login?
+	svc_sysrestore
+
+6. Which two privileged groups was the backdoor user added to?
+	Backup Operators, Remote Desktop Users
+	
+7. Does the Logon ID field match what you saw in the previous task (Yea/Nay)?
+
+	yea
+	
+
+process monitoring
+.................
+
+how to enable pm
+................
+
+4688 - security log process creation
+1 - sysmon - process creation
+
+sysmon logs are found == Applications & Services -> Microsoft -> Windows -> Sysmon -> Operational
+
+
+8. Open the "Practice-Sysmon.evtx" file on the VM's Desktop.
+Which web browser does Sarah use to browse the web?
+	google chrome
+	== open the dns query and check there
+
+9. Which file did Sarah download from the browser?
+
+	C:\Users\sarah.miller\Downloads\ckjg.exe
+
+10. Which URL was the file downloaded from?
+Note: Use other Sysmon events to find out!
+
+	http://gettsveriff.com/bgj3/ckjg.exe  
+
+	== use find and type url
+
+
+sysmon: files and network
+...........................
+
+
+11 - file create
+13  - registry value set 
+3 - network connection 
+22 - dns query
+
+11. Continue with the "Practice-Sysmon.evtx" file on the VM's Desktop.
+Which file was created by the downloaded malware to persist on the host?
+	 C:\Users\sarah.miller\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup\DeleteApp.url
+
+ == fileter by id 11  then chcek 3rd entry
+
+12. What is the Command & Control server malware connected to?
+	193.46.217.4:7777
+	== filter by 3 
+
+
+13. Finally, which domain does the malicious IP correspond to?
+	hkfasfsafg.click
+
+powershel: logging commands
+...........................
+  C:\Users\<USER>\AppData\Roaming\Microsoft\Windows\PowerShell\PSReadline\ConsoleHost_history.txt = where poweshell stores things
+
+14.Review the Administrator's PS history on the attached VM.
+Which PowerShell command was executed first?
+	Get-ComputerInfo
+	==opened above powershel command.
+
+15. When did the Administrator run the first PS command? (Format: April 18, 2025)
+Note: You might need to right-click the history file and open "Properties" to get the answer!
+ 	May 18, 2025
+
+
+16. Can you find the flag stored in the PowerShell history? (Format: THM{...})
+Note: You might want to check the PS history of other local users!
+	THM{it_was_me!}
+
+	= open thm.bob as the local user
+
+
+
+
+
+
+

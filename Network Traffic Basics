@@ -1,0 +1,83 @@
+network traffic analysis - is a  process that encompasses capturing , inspecting and analyzing data as it flows in a network .
+
+why we should analyze nwtwork traffic
+......................................
+
+1. monitor network performance
+2. check for abnormalities in the nwtwork
+3. inspect content of malcious communication internally or externally.
+
+
+network analysis in SOC advanteges
+...................................
+1. detecting suspicious or malicious activity 
+2. reconstructing attacks during incident response
+3. verifying and validating alerts
+
+
+1. what is the name of the technique used to smuggle c2 commands via DNS ? == dns tunneling
+
+
+APPLICATION
+.............
+
+we can find two important information structure 1. header information
+						2. application data
+						
+
+TRANSPORT
+........
+
+the application data and headers are segmented and encapsulated at athe transport layer into smaller pieces
+
+session hijacking - can be detected by analyzing by thr sequence numbers included in headers if they are suddenly far apart
+
+INTERNET
+.........
+
+fragmentation attack - we need to inspect the fragment offset and total length fields
+	- an attacker can create tiny fragments to evade the ids or mess up the reassemb;y of fragments by using overlapping byte ranges 
+	
+	
+2. Look at the HTTP example in the task and answer the following question: What is the size of the ZIP attachment included in the HTTP response? Note down the answer in bytes. == 10485760 bytes
+
+3.Which attack do attackers use to try to evade an IDS?
+	fragmentation
+	
+4. What field in the TCP header can we use to detect session hijacking?
+  	-- sequence number
+ 	
+ 
+5. Which category of devices generates the most traffic in a network?
+	endpoint
+
+6. Before an SMB session can be established, which service needs to be contacted first for authentication?
+
+	kerberos
+
+7. What does TLS stand for?
+	Transport Layer Security
+
+
+Network Tap
+A network tap is a physical device you place inline in your network
+
+
+Port Mirroring
+Port mirroring is a software approach to copying packets from one port on an intermediary device to another that is attached to, for example, an IDS, packet capture box, or other systems.
+
+
+8. What is the flag found in the HTTP traffic in scenario 1? The flag has the format THM{}.
+
+ THM{FoundTheMalware}
+9. What is the flag found in the DNS traffic in scenario 2? The flag has the format THM{}.
+
+THM{C2CommandFound}
+
+
+
+
+
+
+
+

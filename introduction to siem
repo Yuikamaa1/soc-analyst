@@ -1,0 +1,42 @@
+siem -- security information and event management system
+siem helps in normalization, log analysis and alerting
+
+tools-splunk ,qrider
+
+types of logs
+-------------
+1. host centric logs
+   generated within a machine windows, linux
+
+   windows logs are stores in win event logs
+   linux logs =web activity  -/var/log/httpd
+                =cron jobs /var/log/cron
+                =auth  /var/log/auth.log or /var/log/source
+
+                kernel logs /var/log/kernel
+
+    example
+    --------
+    file accessed /modification-
+    process execution
+    user logs in
+
+2.netwotk centric logs
+
+
+        .ssh access
+        .web traffic 
+        .vpn activity
+        .file sharing
+ 
+
+ process used by siem tools
+
+ Gather ---normalize--Analyze--Alerts
+
+ in analyze part siem uses rules
+
+ siem rules
+ ---------
+
+1.logical and conditional-  they use if statement

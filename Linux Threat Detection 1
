@@ -1,0 +1,86 @@
+RDP - Mainly used in windows
+
+SSH - mainly used in linux
+
+1. Common risks when using key-based authentication:
+
+Threat actors access a service or source code where private SSH keys have been stored
+
+Threat actors steal SSH keys to a server by infecting an admin's laptop with a data stealer
+
+2. Additional risks when using password-based authentication:
+
+An IT admin sets a weak SSH password for a quick test and forgets to revert the changes
+
+An IT support enables SSH for a contractor who sets the password to "12345678"
+
+A network engineer accidentally exposes an old, insecure SSH server to the Internet
+
+QUIZ
+......
+1. When did the ubuntu user log in via SSH for the first time?
+
+	= command  cat /var/log/auth.log | grep -i ssh
+
+
+2.Did the ubuntu user use SSH keys instead of a password for the above found date? (Yea/Nay)
+	yea -used key 
+
+DETECTING SSH ATTACKS
+.....................
+
+check for ssh breach
+1. multiple failed login followed by a success
+2. logi from an external untrusted ip address
+3. logins by passsword , an insecure method
+4. indicators confirming 'thmsupporting '  breach
+
+
+	cat /var/log/auh.log | grep -E -i accepted
+	
+	
+	questions to ask to come to conclusion
+	.......................................
+	
+	Username: Who owns the user? Is it expected for them to log in at this time and from this IP?
+	
+	Source IP: What do TI tools and asset lookups say about the IP? Is it trusted or malicious?
+	
+	Login history: Was the login preceded by brute force or other suspicious system events?
+	
+	Next steps: Is the login suspicious? Should I analyze user actions following the login?
+	
+	
+quiz
+.....
+1. When did the SSH password brute force start?
+  2025-08-21
+  = cat /var/log/auth.log | grep -i ssh | grep -i failed
+  
+2.Which four users did the botnet attempt to breach?
+
+ubuntu, root, sol,unkown
+
+root, sol , ubuntu, unkown
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
